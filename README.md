@@ -19,22 +19,28 @@
 
 ## インストール
 
-本スキルはプラグイン（`cloud-service-security-review`）として配布しています。
+本スキルはプラグイン（`cloud-service-security-review`）として配布しています。claude.ai、Claudeデスクトップアプリ、Coworkで使えます。
 
 ### 前提
 
-- Claudeデスクトップアプリ、またはclaude.ai
+- Claudeの有料プラン（Pro、Max、Team、Enterprise）で、claude.ai またはClaudeデスクトップアプリを使えること
 - 組織のプランで利用している場合は、管理者が自分でプラグインを追加することを許可していること
 
 ### 手順
 
-1. プラグインファイル（`cloud-service-security-review.plugin` または `.zip`）を用意します。
-2. サイドバーの「Customize」から「Plugins」を開きます（Coworkでは先に「Cowork」タブを開きます）。
-3. 「Add」→「Upload plugin」を選び、プラグインファイルを選択します。
+1. プラグインファイルを用意します。
+   - このGitHubリポジトリの「Code」→「Download ZIP」で取得したzip
+   - または、配布された `cloud-service-security-review.plugin`
+2. 「Customize」→「Plugins」を開きます（サイドバーに「Plugins」と表示されている場合は、それを選びます）。
+3. 「Add」→「Upload plugin」を選び、プラグインファイル（`.zip` または `.plugin`、200MBまで）を選択します。
 4. 一覧に `cloud-service-security-review` が追加されたことを確認します。
 5. 「Notionのセキュリティチェックをして」のように依頼し、スキルが使われることを確認します。
 
-プラグインの管理画面の表示名や配置は、アプリの更新で変わることがあります。
+追加したプラグインはアカウントに保存され、claude.ai、Cowork、Claude Codeのどこからでも使えます。管理画面の表示名や配置は、アプリの更新で変わることがあります。うまく進まない場合は、Anthropicの公式ヘルプ（Plugins）で最新の手順を確認してください。
+
+### 旧名のプラグインが入っている場合
+
+以前の名前 `cloud-service-security-checklist` のプラグインを追加済みの場合は、新しい名前のプラグインとは別に残ります。新しい方の動作を確認してから、「Customize」→「Plugins」で旧名のものを削除してください。
 
 ### フォルダからzipを作る場合
 
@@ -42,14 +48,14 @@
 
 ```bash
 cd cloud-service-security-review
-zip -r ../cloud-service-security-review.zip . -x "*.DS_Store"
+zip -r ../cloud-service-security-review.zip . -x "*.DS_Store" -x ".git/*"
 ```
 
 Windowsでは、エクスプローラーの「ZIPファイルに圧縮」を使ってください。Windows PowerShell 5.1の `Compress-Archive` で作ったzipは、パスの区切りが `\` になりアップロードできないことがあります。
 
 ### 更新するとき
 
-テンプレートやマニュアルを差し替えたときは、上の手順で新しいプラグインファイルをアップロードし直します。
+テンプレートやマニュアルを差し替えたときは、新しいプラグインファイルを手順3で再度アップロードします。同じ名前のプラグインが2つ並ぶ場合は、古い方を削除してください。
 
 ### 成果物の保存先を使えるようにする
 
