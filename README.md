@@ -31,7 +31,7 @@
 1. プラグインファイルを用意します。
    - このGitHubリポジトリの「Code」→「Download ZIP」で取得したzip
    - または、配布された `cloud-service-security-review.plugin`
-2. 「Customize」→「Plugins」を開きます（サイドバーに「Plugins」と表示されている場合は、それを選びます）。
+2. サイドバーの「Plugins」を開きます。以前の表記は「Customize」で、「Customize」→「Plugins」と進む画面もあります。サイドバーに見当たらない場合は、メニューや設定（Settings）の中に「Plugins」がないか探してください。
 3. 「Add」→「Upload plugin」を選び、プラグインファイル（`.zip` または `.plugin`、200MBまで）を選択します。
 4. 一覧に `cloud-service-security-review` が追加されたことを確認します。
 5. 「Notionのセキュリティチェックをして」のように依頼し、スキルが使われることを確認します。
@@ -40,7 +40,7 @@
 
 ### 旧名のプラグインが入っている場合
 
-以前の名前 `cloud-service-security-checklist` のプラグインを追加済みの場合は、新しい名前のプラグインとは別に残ります。新しい方の動作を確認してから、「Customize」→「Plugins」で旧名のものを削除してください。
+以前の名前 `cloud-service-security-checklist` のプラグインを追加済みの場合は、新しい名前のプラグインとは別に残ります。新しい方の動作を確認してから、「Plugins」の画面で旧名のものを削除してください。
 
 ### フォルダからzipを作る場合
 
