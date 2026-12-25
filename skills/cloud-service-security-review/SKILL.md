@@ -117,7 +117,41 @@ python <skill>/scripts/fill_checklist.py --base <skill>/assets/checklist-templat
 - AI機能は後から追加され初期有効のことがある。学習利用の有無と管理者による無効化を確認する。
 - 予定されているプラン改定・機能終了は、判定と申請項目の両方に書く（将来の更新時に条件が変わるため）。
 
-### 1-3. 判定とエビデンスを書く
+### 1-3. CSA STAR RegistryのCAIQ自己評価で確認する
+
+公開資料で調べ終わったら、CSA（Cloud Security Alliance）のSTAR Registryに該当サービスの CAIQ自己評価（CAIQ Self-assessment）が掲載されているかを確かめ、あればその回答で次の2点を行う。
+
+- 公開資料では分からなかった項目（【質問票で確認要】にしようとしている項目）を埋める
+- 公開資料で判定した項目と食い違いがないかを照らし合わせる
+
+**探し方**
+
+1. 内蔵ブラウザで `https://cloudsecurityalliance.org/star/registry?search=<検索語>` を開いて検索する。結果のページに「N organizations listed」または「No organizations match your search」と出る。掲載名は英語なので、サービス名・事業者の英語名（例：Cyber Solutions）・社名の先頭語（例：cyber）の3通りで探す。日本語名では見つからない。先頭語の検索で結果が多いときは `&page=2` 以降も見る。3通りとも見つからなければ「掲載なし」と判断する（手順5）。一覧の「Deprecated」「Expired」は古い掲載。事業者のページは `https://cloudsecurityalliance.org/star/registry/<事業者名のスラッグ>`、サービスのページ（「View Listing」の先）は `https://cloudsecurityalliance.org/star/registry/services/<サービス名のスラッグ>`。
+2. サービスのページで、評価の種類（STAR Level 1 CAIQ Self-assessment／Level 2 の第三者評価）、CAIQの版（v4.x／v3.1）、登録日（Created or renewed …）、状態（Current／Expiring Soon／Expired）を控える。一つの事業者が複数の製品を掲載していることがあるので、申請するサービスそのものの掲載かを確かめる。
+3. 「Download CAIQ Self-assessment」のリンク（`.../download/<ID>`）を内蔵ブラウザでクリックして入手する。ワークスペースのシェル・WebFetch・ページ内のJavaScript（fetch）からはダウンロードできない。クリックしても画面は変わらず、ファイルはユーザーのPCの「ダウンロード」フォルダに事業者が付けた名前で保存される（例：Box, Inc - CAIQv4.1.0 (June 2026)_FINAL.xlsx）。2026/12時点ではログインは不要だった。ログインを求められたら、ユーザー本人にログインしてもらう（認証情報を入力・保存しない）。ブラウザが使えないときは、ユーザーにダウンロードしてサービスのフォルダに置いてもらう。
+4. ダウンロードフォルダが接続されていなければ、アクセスを一度だけ求め（`device_request_folder_access`、`~/Downloads`）、`device_list_dir` で新しいファイルを見つけて `device_stage_files` でワークスペースに取り込む。記録として `<サービス名>/<サービス名>_CAIQ_<版>_<登録日YYYYMMDD>.<拡張子>` の名前でサービスのフォルダにも置く（`/mnt/user-data/outputs/` にコピーしてから `device_commit_files`）。ダウンロードフォルダの元ファイルは消さない。CAIQの利用条件は再配布を禁じているので、社外には渡さない。
+5. 掲載がないときは、このステップを終えて「STAR Registry掲載なし（YYYY/MM/DD確認）」を報告に書く。
+
+**読み方**
+
+- CAIQ v4 はExcelで、回答はシート CAIQv4.x.x（例 CAIQv4.1.0）にある。2行目が見出しで、列は順に Question ID（例 CEK-03.1）／Question／CSP CAIQ Answer（Yes／No／NA）／SSRM Control Ownership（責任分担）／CSP Implementation Description（事業者の実装説明）／CSC Responsibilities（利用者側の責任）／…／CCM Control ID／CCM Control Specification／CCM Control Title／CCM Domain Title。見出し行の位置が違うファイルもあるので、「Question ID」を含む行を探してから読む。PDFの場合もある。
+- 実装説明が空欄の「Yes」が多い（Boxでは283問中175問）。説明のないYesは「その管理策がある」と言っているだけなので、項目の確認観点（WAFの有無、通知期限の時間数など）に答えていなければ判定の根拠にしない。補強材料としてエビデンスに書くのはよい。
+- `references/caiq-mapping.md` で、項目ごとに見るべきドメインを調べ、そのドメインの質問から項目の確認観点に答えているものを選ぶ。Yes／Noだけでなく実装説明まで読む（「Yes」でも説明が条件付き・一部のみのことがある）。
+- 責任分担（CSP-owned／CSC-owned／Shared CSP and CSC／Shared CSP and 3rd-party）が「CSC」や「Shared CSP and CSC」の管理策は、事業者が提供するのではなく利用者側の設定・運用が必要という意味。△や対応策の材料になる。
+
+**判定への使い方**
+
+- CAIQ（Level 1）は事業者の自己申告で、第三者の検証はない。質問票への回答と同じ重みで扱う。公開資料で分からなかった項目は、CAIQの回答が確認観点に具体的に答えていれば判定してよい。その場合はエビデンスに「自己評価による」と明記する。
+- 公開資料（特に利用規約・DPA・SLAなどの契約書類）とCAIQが食い違うときは、契約書類を優先して判定し、食い違いをエビデンスに書く。解消が必要なら【質問票で確認要】にして質問に回す。
+- 登録日が2年以上前、状態がExpired、または v3.1 以前の場合は、参考情報として扱い、それだけで○にしない。
+- No.2（第三者認証）・No.3（セキュリティ情報の開示）には、STARの掲載状況（Level・版・登録日）そのものをエビデンスとして書ける。
+- プランごとの機能差はCAIQでは分からないことが多い。SSO・監査ログ等は1-2で調べた料金表・ヘルプの記載を優先する。
+
+エビデンスの書き方の例：
+
+> CSA STAR Registry CAIQ自己評価 v4.0.3（<事業者>、2026/06/04登録、Level 1）CEK-03.1：Yes。保存データはAES-256で暗号化と記載（自己評価による・第三者検証なし）。（2026/12/10確認）
+
+### 1-4. 判定とエビデンスを書く
 
 判定基準（利用部門向けマニュアル「4. 記入方法」より）：
 
@@ -140,7 +174,7 @@ python <skill>/scripts/fill_checklist.py --base <skill>/assets/checklist-templat
 - `summarize.py` は「質問票」「部門内」という語で未判定を分類するので、この2つの見出しは表記を変えない。
 - 一次調査ではリスク・対応策欄（審査担当者が書く欄）と確認者欄は書かない。
 
-### 1-4. 書き込んで保存する
+### 1-5. 書き込んで保存する
 
 `<skill>/assets/checklist-template.xlsx` を `--base` にして `<サービス名>/<サービス名>_クラウドサービス_セキュリティ審査チェックリスト_<YYYYMMDD>.xlsx` に出力する
 （フォルダがなければ作る。日付は作業日）。サービスのフォルダへ書き戻す。
